@@ -1,0 +1,1325 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>შრომის პულსი — საქართველოს შრომის ბაზარი</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+GO:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --bg: #0d1020;
+  --surface: #151a30;
+  --surface2: #1c2340;
+  --purple: #a78bfa;
+  --purple2: #8064e8;
+  --cyan: #76e4d5;
+  --pink: #ff829c;
+  --white: #f8f7ff;
+  --muted: #a2a6c0;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Fira GO', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, #a78bfa, #76e4d5);
+  color: #101329;
+  border-radius: 13px;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nav-links a:hover {
+  color: var(--purple);
+}
+
+.nav-label {
+  color: var(--cyan);
+  font-size: 12px;
+  border: 1px solid rgba(118,228,213,.3);
+  padding: 7px 13px;
+  border-radius: 30px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 85px 0 75px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: #7254d9;
+  filter: blur(180px);
+  opacity: .19;
+  right: -130px;
+  top: -150px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 75px);
+  line-height: 1.18;
+  max-width: 850px;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #bca5ff, #76e4d5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  max-width: 630px;
+  color: var(--muted);
+  margin-top: 23px;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a78bfa, #8064e8);
+  color: #101329;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px #8064e855;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: white;
+}
+
+/* IMAGE */
+
+.hero-image {
+  margin-top: 55px;
+  height: 350px;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.55);
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 25px;
+  left: 30px;
+  right: 30px;
+}
+
+.image-caption span {
+  color: var(--cyan);
+  font-size: 12px;
+}
+
+.image-caption h2 {
+  font-size: clamp(22px, 3vw, 35px);
+}
+
+/* SECTION */
+
+section {
+  padding: 80px 0;
+}
+
+.section-tag {
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  font-size: clamp(28px, 4vw, 43px);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 680px;
+  margin-bottom: 35px;
+  font-size: 14px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px 22px;
+  transition: .3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple);
+}
+
+.stat-number {
+  font-family: 'Manrope', sans-serif;
+  font-size: 35px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.purple { color: var(--purple); }
+.cyan { color: var(--cyan); }
+.pink { color: var(--pink); }
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-card small {
+  display: block;
+  margin-top: 12px;
+  color: #747a9c;
+  font-size: 11px;
+}
+
+/* CHARTS */
+
+.chart-section {
+  background: #111529;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 27px;
+  border-radius: 18px;
+  min-width: 0;
+}
+
+.chart-card.wide {
+  grid-column: 1 / -1;
+}
+
+.chart-title {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.chart-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 300px;
+}
+
+.chart-card.wide .chart-wrap {
+  height: 350px;
+}
+
+.chart-note {
+  border-top: 1px solid var(--border);
+  margin-top: 22px;
+  padding-top: 17px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chart-note strong {
+  color: var(--cyan);
+}
+
+/* INSIGHT */
+
+.insight-section {
+  padding-top: 90px;
+}
+
+.insight-card {
+  background: linear-gradient(125deg, #28224b, #192d40);
+  border: 1px solid #a78bfa44;
+  border-radius: 23px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.insight-card h2 {
+  font-size: 30px;
+  line-height: 1.4;
+  margin-bottom: 17px;
+}
+
+.insight-card p {
+  color: #c2c5d8;
+  font-size: 14px;
+}
+
+.insight-numbers {
+  display: grid;
+  gap: 16px;
+}
+
+.insight-number {
+  padding: 19px;
+  background: #ffffff0d;
+  border-radius: 14px;
+}
+
+.insight-number strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 35px;
+  display: block;
+}
+
+.insight-number span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ANALYSIS */
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.analysis-card {
+  background: var(--surface);
+  border-radius: 17px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.analysis-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  filter: brightness(.75);
+  transition: .4s;
+}
+
+.analysis-card:hover img {
+  filter: brightness(1);
+  transform: scale(1.03);
+}
+
+.analysis-content {
+  padding: 22px;
+}
+
+.analysis-content span {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.analysis-content h3 {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.analysis-content p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* CONCLUSION */
+
+.conclusion {
+  background: linear-gradient(135deg, #1d1a39, #142a37);
+  padding: 55px;
+  border-radius: 23px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.conclusion h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.conclusion p {
+  max-width: 730px;
+  margin: auto;
+  color: #c0c3d7;
+  font-size: 14px;
+}
+
+/* SOURCES */
+
+.sources {
+  background: #111529;
+}
+
+.source-list {
+  display: grid;
+  gap: 12px;
+}
+
+.source-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 19px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.source-item p {
+  font-size: 13px;
+}
+
+.source-item span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.source-item a {
+  color: var(--cyan);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.methodology {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 25px;
+  padding: 20px;
+  border-left: 3px solid var(--purple);
+  background: #ffffff06;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer strong {
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card.wide {
+    grid-column: auto;
+  }
+
+  .analysis-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .insight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+@media(max-width: 550px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 60px 0;
+  }
+
+  .hero-image {
+    height: 240px;
+  }
+
+  .stats-grid,
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card {
+    padding: 17px;
+  }
+
+  .chart-wrap,
+  .chart-card.wide .chart-wrap {
+    height: 270px;
+  }
+
+  .insight-card,
+  .conclusion {
+    padding: 25px;
+  }
+
+  .source-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="container">
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-icon">↗</span>
+    შრომის პულსი
+  </a>
+
+  <div class="nav-links">
+    <a href="#research">კვლევა</a>
+    <a href="#statistics">სტატისტიკა</a>
+    <a href="#charts">დიაგრამები</a>
+    <a href="#insight">მიგნებები</a>
+    <a href="#sources">წყაროები</a>
+  </div>
+
+  <span class="nav-label">2026 / DATA</span>
+</nav>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<div class="container">
+<section class="hero" id="research">
+
+  <div class="eyebrow">
+    ● მონაცემთა ჟურნალისტიკა / საქართველო
+  </div>
+
+  <h1>
+    საქართველოს შრომის
+    <span class="gradient">ბაზრის პულსი.</span>
+  </h1>
+
+  <p class="hero-description">
+    ვინ ეძებს თანამშრომლებს? რომელი პროფესიებია მოთხოვნადი?
+    და როგორ იცვლება დასაქმების ბაზარი საქართველოში?
+    აღმოაჩინე შრომის ბაზრის რეალური სურათი მონაცემების საშუალებით.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#charts" class="btn">კვლევის ნახვა ↗</a>
+    <a href="#insight" class="btn btn-outline">მთავარი მიგნება</a>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=85"
+      alt="თანამედროვე სამუშაო გარემო და პროფესიონალები"
+    >
+    <div class="image-caption">
+      <span>EMPLOYMENT REPORT / 2026</span>
+      <h2>შრომის ბაზარი ციფრებში.</h2>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- STATISTICS -->
+
+<section id="statistics">
+<div class="container">
+
+  <div class="section-tag">01 — მთავარი მაჩვენებლები</div>
+
+  <h2 class="section-heading">
+    ერთი ბაზარი. ათასობით შესაძლებლობა.
+  </h2>
+
+  <p class="section-description">
+    2026 წლის სექტემბრისა და მესამე კვარტლის მონაცემები
+    გვაჩვენებს, სად არის დასაქმების ყველაზე აქტიური მიმართულებები.
+  </p>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-number purple">8,319</div>
+      <p>გამოქვეყნებული ვაკანსია</p>
+      <small>2026 წლის სექტემბერი</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number cyan">23,497</div>
+      <p>ვაკანსია მესამე კვარტალში</p>
+      <small>ივლისი – სექტემბერი</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number pink">−4.8%</div>
+      <p>წლიური ცვლილება</p>
+      <small>2025 წლის სექტემბერთან შედარებით</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number purple">+18.2%</div>
+      <p>თვიური ზრდა</p>
+      <small>აგვისტოსთან შედარებით</small>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CHARTS -->
+
+<section class="chart-section" id="charts">
+<div class="container">
+
+  <div class="section-tag">02 — მონაცემთა ვიზუალიზაცია</div>
+
+  <h2 class="section-heading">
+    რას გვეუბნება სტატისტიკა?
+  </h2>
+
+  <p class="section-description">
+    სამი დიაგრამა, რომლებიც საქართველოს დასაქმების ბაზრის
+    მთავარ ცვლილებებს წარმოაჩენს.
+    ყველა მაჩვენებელი აღებულია PMCG-ის კვლევიდან.
+  </p>
+
+  <div class="chart-grid">
+
+    <!-- CHART 1 -->
+
+    <div class="chart-card wide">
+
+      <h3 class="chart-title">
+        ვაკანსიების დინამიკა საქართველოში
+      </h3>
+
+      <p class="chart-subtitle">
+        2026 წლის აპრილი – სექტემბერი |
+        სვეტები — ვაკანსიების რაოდენობა;
+        ხაზი — წლიური ცვლილება (%).
+      </p>
+
+      <div class="chart-wrap">
+        <canvas id="marketChart"></canvas>
+      </div>
+
+      <div class="chart-note">
+        <strong>მიგნება:</strong>
+        ვაკანსიების რაოდენობამ სექტემბერში 8,319-ს მიაღწია.
+        ეს აგვისტოსთან შედარებით 18.2%-იანი ზრდაა,
+        თუმცა წინა წლის სექტემბერთან შედარებით მაჩვენებელი
+        4.8%-ით დაბალია.
+      </div>
+    </div>
+
+    <!-- CHART 2 -->
+
+    <div class="chart-card">
+
+      <h3 class="chart-title">
+        ყველაზე მოთხოვნადი სფეროები
+      </h3>
+
+      <p class="chart-subtitle">
+        ვაკანსიების რაოდენობა, 2026 წლის III კვარტალი
+      </p>
+
+      <div class="chart-wrap">
+        <canvas id="categoryChart"></canvas>
+      </div>
+
+      <div class="chart-note">
+        <strong>მიგნება:</strong>
+        გაყიდვებისა და შესყიდვების მიმართულება
+        სამ წამყვან კატეგორიას შორის პირველ ადგილზეა.
+      </div>
+
+    </div>
+
+    <!-- CHART 3 -->
+
+    <div class="chart-card">
+
+      <h3 class="chart-title">
+        ორი სფერო — განსხვავებული ტენდენცია
+      </h3>
+
+      <p class="chart-subtitle">
+        წლიური ცვლილება 2026 წლის სექტემბერში (%)
+      </p>
+
+      <div class="chart-wrap">
+        <canvas id="changeChart"></canvas>
+      </div>
+
+      <div class="chart-note">
+        <strong>მიგნება:</strong>
+        ლოგისტიკაში წლიური ზრდაა, IT-სა და
+        პროგრამირებაში კი მკვეთრი კლება.
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- INSIGHT -->
+
+<section class="insight-section" id="insight">
+<div class="container">
+
+  <div class="section-tag">03 — მთავარი აღმოჩენა</div>
+
+  <div class="insight-card">
+
+    <div>
+      <div class="eyebrow">THE BIG DISCOVERY</div>
+
+      <h2>
+        ტექნოლოგიური სფეროს კლება,
+        ლოგისტიკის ზრდა.
+      </h2>
+
+      <p>
+        მონაცემების ყველაზე საინტერესო კონტრასტი
+        IT-სა და ლოგისტიკის მიმართულებებს შორის ჩანს.
+        2026 წლის სექტემბერში IT-სა და პროგრამირების
+        ვაკანსიები წინა წლის ანალოგიურ პერიოდთან
+        შედარებით 41.6%-ით შემცირდა.
+        ამავე დროს, ლოგისტიკის, ტრანსპორტისა და
+        დისტრიბუციის მიმართულებით 2.6%-იანი ზრდა დაფიქსირდა.
+      </p>
+
+      <br>
+
+      <p>
+        ეს გვაჩვენებს, რომ შრომის ბაზარი მუდმივად იცვლება
+        და პროფესიის არჩევისას მნიშვნელოვანია არა მხოლოდ
+        პოპულარობა, არამედ რეალური მოთხოვნის დაკვირვებაც.
+      </p>
+    </div>
+
+    <div class="insight-numbers">
+
+      <div class="insight-number">
+        <strong class="pink">−41.6%</strong>
+        <span>IT და პროგრამირება</span>
+      </div>
+
+      <div class="insight-number">
+        <strong class="cyan">+2.6%</strong>
+        <span>ლოგისტიკა და ტრანსპორტი</span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- VISUAL STORIES -->
+
+<section>
+<div class="container">
+
+  <div class="section-tag">04 — მონაცემების მიღმა</div>
+
+  <h2 class="section-heading">
+    რას ნიშნავს ეს რეალურ ცხოვრებაში?
+  </h2>
+
+  <p class="section-description">
+    ციფრები მხოლოდ სტატისტიკა არ არის.
+    ისინი ადამიანების კარიერულ შესაძლებლობებსა
+    და ბიზნესის საჭიროებებს ასახავს.
+  </p>
+
+  <div class="analysis-grid">
+
+    <article class="analysis-card">
+      <img
+        src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
+        alt="გუნდის შეხვედრა"
+      >
+
+      <div class="analysis-content">
+        <span>01 / ბიზნესი</span>
+        <h3>გაყიდვები კვლავ ლიდერობს</h3>
+        <p>
+          გაყიდვებისა და შესყიდვების მიმართულებით
+          მესამე კვარტალში 6,256 ვაკანსია გამოქვეყნდა.
+          ეს ბიზნესის კომერციული ფუნქციების
+          მნიშვნელოვან როლზე მიუთითებს.
+        </p>
+      </div>
+    </article>
+
+    <article class="analysis-card">
+      <img
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+        alt="ტექნოლოგიური სამუშაო გარემო"
+      >
+
+      <div class="analysis-content">
+        <span>02 / ტექნოლოგიები</span>
+        <h3>IT სექტორის ახალი გამოწვევა</h3>
+        <p>
+          სექტორში ვაკანსიების შემცირება აჩვენებს,
+          რომ ტექნოლოგიურ სფეროში მოთხოვნის
+          დინამიკას დაკვირვება და უნარების
+          მუდმივი განვითარება სჭირდება.
+        </p>
+      </div>
+    </article>
+
+    <article class="analysis-card">
+      <img
+        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+        alt="ლოგისტიკური საწყობი"
+      >
+
+      <div class="analysis-content">
+        <span>03 / ლოგისტიკა</span>
+        <h3>მზარდი მიმართულება</h3>
+        <p>
+          ლოგისტიკისა და ტრანსპორტის სფეროში
+          წლიური ზრდა დაფიქსირდა. ეს მიმართულება
+          მიწოდების ჯაჭვისა და დისტრიბუციის
+          მნიშვნელობას უსვამს ხაზს.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- CONCLUSION -->
+
+<section>
+<div class="container">
+
+  <div class="conclusion">
+
+    <div class="eyebrow">FINAL THOUGHTS</div>
+
+    <h2>მომავალი ეკუთვნის მათ, ვინც ცვლილებებს აკვირდება.</h2>
+
+    <p>
+      კვლევამ აჩვენა, რომ საქართველოს შრომის ბაზარი
+      ერთგვაროვანი არ არის. მიუხედავად იმისა, რომ
+      სექტემბერში ვაკანსიების რაოდენობა თვიურად გაიზარდა,
+      წლიური მაჩვენებელი კვლავ შემცირებული იყო.
+      ამასთან, სხვადასხვა პროფესიულ მიმართულებაში
+      განსხვავებული ტენდენციები გამოვლინდა.
+      ამიტომ კარიერული გადაწყვეტილებები რეალურ
+      მონაცემებსა და უნარების განვითარებას უნდა დაეფუძნოს.
+    </p>
+
+  </div>
+
+</div>
+</section>
+
+<!-- SOURCES -->
+
+<section class="sources" id="sources">
+<div class="container">
+
+  <div class="section-tag">05 — კვლევის გამჭვირვალობა</div>
+
+  <h2 class="section-heading">წყაროები და მეთოდოლოგია.</h2>
+
+  <p class="section-description">
+    კვლევაში გამოყენებულია გამოქვეყნებული მონაცემები.
+    წყაროები შეგიძლიათ დამოუკიდებლადაც გადაამოწმოთ.
+  </p>
+
+  <div class="source-list">
+
+    <div class="source-item">
+      <div>
+        <p><strong>PMCG Research</strong></p>
+        <span>Employment Tracker Georgia — September 2026</span>
+      </div>
+      <a href="https://pmcg-i.com/research/employment-tracker-georgia-september-2026/"
+         target="_blank" rel="noopener">
+        კვლევის ნახვა ↗
+      </a>
+    </div>
+
+    <div class="source-item">
+      <div>
+        <p><strong>PMCG — სრული ანგარიში</strong></p>
+        <span>ვაკანსიების რაოდენობა და კატეგორიების მონაცემები</span>
+      </div>
+      <a href="https://pmcg-i.com/app/uploads/2026/11/Employment-Tracker-September-2026-ENG.pdf"
+         target="_blank" rel="noopener">
+        PDF ანგარიშის ნახვა ↗
+      </a>
+    </div>
+
+    <div class="source-item">
+      <div>
+        <p><strong>Jobs.ge</strong></p>
+        <span>საქართველოს ვაკანსიების პლატფორმა</span>
+      </div>
+      <a href="https://www.jobs.ge/" target="_blank" rel="noopener">
+        ვებსაიტის ნახვა ↗
+      </a>
+    </div>
+
+  </div>
+
+  <div class="methodology">
+    <strong>მეთოდოლოგიური შენიშვნა:</strong>
+    პირველი დიაგრამა ასახავს 2026 წლის აპრილიდან
+    სექტემბრამდე გამოქვეყნებული ვაკანსიების რაოდენობას
+    და წლიურ ცვლილებას. მეორე დიაგრამა აჩვენებს
+    2026 წლის ივლისიდან სექტემბრამდე სამი წამყვანი
+    კატეგორიის ჯამურ რაოდენობას. მესამე დიაგრამა
+    ადარებს ორი სფეროს წლიურ ცვლილებას.
+    მონაცემები არ წარმოადგენს საქართველოს ყველა
+    დასაქმების პლატფორმის სრულ სტატისტიკას.
+    კატეგორიების რაოდენობები არ უნდა განვიხილოთ
+    როგორც მთლიანი ვაკანსიების ურთიერთგამომრიცხავი
+    განაწილება.
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container footer-inner">
+  <div>
+    <strong>შრომის პულსი ↗</strong>
+    <p>საქართველოს შრომის ბაზარი მონაცემების ენაზე.</p>
+  </div>
+
+  <div>
+    სტუდენტური კვლევითი პროექტი · 2026
+  </div>
+</div>
+</footer>
+
+<!-- CHART.JS -->
+
+<script>
+
+Chart.defaults.color = '#a2a6c0';
+Chart.defaults.font.family = 'Fira GO';
+Chart.defaults.font.size = 11;
+
+const commonOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      labels: {
+        usePointStyle: true,
+        padding: 18,
+        color: '#c5c8dc'
+      }
+    }
+  },
+  scales: {
+    x: {
+      grid: { display: false },
+      ticks: { color: '#a2a6c0' }
+    },
+    y: {
+      grid: { color: 'rgba(255,255,255,.07)' },
+      ticks: { color: '#a2a6c0' },
+      beginAtZero: true
+    }
+  }
+};
+
+// CHART 1: MONTHLY VACANCIES
+
+new Chart(document.getElementById('marketChart'), {
+  type: 'bar',
+
+  data: {
+    labels: [
+      'აპრილი',
+      'მაისი',
+      'ივნისი',
+      'ივლისი',
+      'აგვისტო',
+      'სექტემბერი'
+    ],
+
+    datasets: [
+
+      {
+        type: 'bar',
+        label: 'ვაკანსიების რაოდენობა',
+
+        data: [
+          6234,
+          7306,
+          7801,
+          8138,
+          7040,
+          8319
+        ],
+
+        backgroundColor: [
+          '#8064e8',
+          '#9478f5',
+          '#a78bfa',
+          '#b59fff',
+          '#8b75dc',
+          '#76e4d5'
+        ],
+
+        borderRadius: 8,
+        maxBarThickness: 55,
+        yAxisID: 'y'
+      },
+
+      {
+        type: 'line',
+        label: 'წლიური ცვლილება (%)',
+
+        data: [
+          -5.2,
+          0.2,
+          0.5,
+          -0.5,
+          -3.3,
+          -4.8
+        ],
+
+        borderColor: '#ff829c',
+        backgroundColor: '#ff829c',
+        pointBackgroundColor: '#ff829c',
+        pointRadius: 5,
+        borderWidth: 3,
+        tension: .35,
+        yAxisID: 'y1'
+      }
+
+    ]
+  },
+
+  options: {
+    ...commonOptions,
+
+    interaction: {
+      mode: 'index',
+      intersect: false
+    },
+
+    scales: {
+
+      x: {
+        grid: { display: false }
+      },
+
+      y: {
+        beginAtZero: true,
+        position: 'left',
+        title: {
+          display: true,
+          text: 'ვაკანსიების რაოდენობა'
+        },
+        grid: {
+          color: 'rgba(255,255,255,.07)'
+        }
+      },
+
+      y1: {
+        position: 'right',
+        title: {
+          display: true,
+          text: 'წლიური ცვლილება (%)'
+        },
+        grid: {
+          drawOnChartArea: false
+        }
+      }
+    }
+  }
+});
+
+// CHART 2: TOP CATEGORIES
+
+new Chart(document.getElementById('categoryChart'), {
+
+  type: 'bar',
+
+  data: {
+
+    labels: [
+      ['გაყიდვები და', 'შესყიდვები'],
+      ['ადმინისტრაცია და', 'მენეჯმენტი'],
+      ['ფინანსები და', 'სტატისტიკა']
+    ],
+
+    datasets: [{
+      label: 'ვაკანსიები',
+
+      data: [
+        6256,
+        4945,
+        4774
+      ],
+
+      backgroundColor: [
+        '#a78bfa',
+        '#8064e8',
+        '#76e4d5'
+      ],
+
+      borderRadius: 8,
+      maxBarThickness: 65
+    }]
+
+  },
+
+  options: {
+    ...commonOptions,
+
+    plugins: {
+      legend: { display: false }
+    },
+
+    indexAxis: 'y',
+
+    scales: {
+      x: {
+        beginAtZero: true,
+        grid: {
+          color: 'rgba(255,255,255,.07)'
+        }
+      },
+
+      y: {
+        grid: { display: false },
+        ticks: {
+          color: '#d0d1e3'
+        }
+      }
+    }
+  }
+
+});
+
+// CHART 3: YEAR-OVER-YEAR CHANGE
+
+new Chart(document.getElementById('changeChart'), {
+
+  type: 'bar',
+
+  data: {
+
+    labels: [
+      ['IT და', 'პროგრამირება'],
+      ['ლოგისტიკა და', 'ტრანსპორტი']
+    ],
+
+    datasets: [{
+
+      label: 'წლიური ცვლილება (%)',
+
+      data: [
+        -41.6,
+        2.6
+      ],
+
+      backgroundColor: [
+        '#ff829c',
+        '#76e4d5'
+      ],
+
+      borderRadius: 9,
+      maxBarThickness: 65
+
+    }]
+
+  },
+
+  options: {
+    ...commonOptions,
+
+    indexAxis: 'y',
+
+    plugins: {
+      legend: { display: false }
+    },
+
+    scales: {
+
+      x: {
+        min: -50,
+        max: 10,
+        grid: {
+          color: 'rgba(255,255,255,.07)'
+        },
+
+        ticks: {
+          callback: value => value + '%'
+        }
+      },
+
+      y: {
+        grid: { display: false }
+      }
+
+    }
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+
+
